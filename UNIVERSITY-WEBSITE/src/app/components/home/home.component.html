@@ -1,0 +1,234 @@
+  <!-- Hero Section -->
+    <!-- Hero Section (Header Gedung) -->
+<section class="relative bg-cover bg-center h-[500px]" style="background-image: url('assets/images/HEADER.png');">
+</section>
+
+    <!-- Garis Biru Pembatas -->
+<div class="pembatas-biru"></div>
+
+    <!-- Menu Ikon Utama -->
+<!-- Grid Menu -->
+<section class="menu-grid py-10 bg-white">
+  <div class="max-w-6xl mx-auto grid grid-cols-4 gap-10 px-10 text-center">
+
+    <!-- Card 1 -->
+    <a routerLink="/programs" class="card-menu block text-center cursor-pointer" data-aos="fade-right" data-aos-delay="100">
+      <img src="assets/icons/tp.png" alt="Tentang Polinema" class="h-24 mx-auto mb-4" />
+      <h3 class="font-semibold text-blue-950">Tentang Polinema</h3>
+    </a>
+
+    <!-- Card 2 -->
+    <a routerLink="/prodi" class="card-menu block text-center cursor-pointer" data-aos="fade-right" data-aos-delay="200">
+      <img src="assets/icons/ps.png" alt="Prodi" class="h-24 mx-auto mb-4" />
+      <h3 class="font-semibold text-blue-950">Program Studi</h3>
+    </a>
+
+    <!-- Card 3 -->
+    <div class="card-menu" data-aos="fade-left" data-aos-delay="100">
+      <img src="assets/icons/alumni.png" alt="Alumni" class="h-24 mx-auto mb-4" />
+      <h3 class="font-semibold text-blue-900">Alumni</h3>
+    </div>
+
+    <!-- Card 4 -->
+    <a routerLink="/sapras" class="card-menu block text-center cursor-pointer" data-aos="fade-left" data-aos-delay="200">
+      <img src="assets/icons/sp.png" alt="Sarana Prasarana" class="h-24 mx-auto mb-4" />
+      <h3 class="font-semibold text-blue-900">Sarana Prasarana</h3>
+    </a>
+
+  </div>
+</section>
+
+  <!-- Featured Programs -->
+  <section class="prestasi-section py-10 bg-gray-50">
+  <div class="text-center mb-12" data-aos="fade-up" data-aos-delay="100">
+    <h2 class="text-4xl font-extrabold text-gray-800 tracking-tight">Prestasi</h2>
+    <p class="text-gray-500 mt-2">Discover our most popular academic programs</p>
+  </div>
+
+  <div class="flex justify-center items-center gap-10">
+    <!-- Tombol Kiri -->
+    <button
+      (click)="prevSlide()"
+      class="nav-btn text-3xl text-gray-500 hover:text-blue-600 transition" data-aos="fade-up" data-aos-delay="250"
+    >
+      &lt;&lt;
+    </button>
+
+    <!-- Wrapper Cards -->
+    <div class="flex items-center justify-center gap-16" data-aos="fade-up" data-aos-delay="200">
+      <div
+        *ngFor="let item of visibleSlides; let i = index"
+        class="card-wrapper transition-all duration-500 ease-in-out"
+        [ngClass]="{
+          'active-card': i === centerIndex,
+          'inactive-card': i !== centerIndex
+        }"
+      >
+        <div class="card bg-white overflow-hidden shadow-md hover:shadow-lg transition relative">
+          <img [src]="item.image" alt="{{ item.title }}" class="w-full h-40 object-cover">
+          <div class="p-3 text-center">
+            <h3 class="font-semibold text-lg text-gray-800">{{ item.title }}</h3>
+            <p class="text-gray-500 text-sm mt-1">{{ item.subtitle }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tombol Kanan -->
+    <button
+      (click)="nextSlide()"
+      class="nav-btn text-3xl text-gray-500 hover:text-blue-600 transition" data-aos="fade-up" data-aos-delay="250"
+    >
+      &gt;&gt;
+    </button>
+  </div>
+
+  <div class="mt-16 text-center max-w-3xl mx-auto px-6 pb-10">
+    <h3 class="text-2xl font-bold text-gray-800 mb-4"  data-aos="fade-up" data-aos-delay="300">Penghargaan dan Capaian Kami</h3>
+    <p class="text-gray-600 leading-relaxed" data-aos="fade-up" data-aos-delay="400">
+      Polinema Lumajang secara konsisten menunjukkan keunggulan dalam bidang akademik,
+      penelitian, dan inovasi. Berbagai prestasi telah diraih oleh mahasiswa dan dosen
+      baik di tingkat nasional maupun internasional, mencerminkan dedikasi terhadap
+      kualitas dan pengembangan ilmu pengetahuan.
+    </p>
+  </div>
+</section>
+
+        <!-- PMB -->
+  <section class="relative w-full mb-20">
+  <img src="assets/images/bg-browser.jpg" alt="Banner PMB" class="w-full" data-aos="zoom-in" data-aos-delay="100">
+</section>
+
+<!--pengumuman-->
+
+<section id="pengumuman-berita" class="py-10 bg-white">
+  <div class="max-w-7xl mx-auto px-0 pl-6">
+
+    <!-- Judul -->
+    <div class="grid grid-cols-12 mb-12 items-center" data-aos="fade-right" data-aos-delay="100">
+  <div class="col-span-12 md:col-span-5 flex justify-center">
+    <h2 class="text-3xl font-bold text-gray-900 text-center">Pengumuman</h2>
+  </div>
+
+  <div class="col-span-12 md:col-span-1 hidden md:flex justify-center">
+  </div>
+
+  <div class="col-span-12 md:col-span-5 flex justify-center" data-aos="fade-left" data-aos-delay="100">
+    <h2 class="text-3xl font-bold text-gray-900 text-center">Berita Polinema</h2>
+  </div>
+</div>
+
+
+    <div class="grid grid-cols-12 gap-8">
+
+      <!-- Kolom Pengumuman -->
+      <div class="col-span-1 md:col-span-5 grid grid-cols-2 gap-8">
+
+        <!-- CARD TEMPLATE -->
+        <div class="rounded-xl overflow-hidden shadow-md bg-blue-900 text-white flex flex-col h-full"  data-aos="fade-up" data-aos-delay="100">
+          <img src="assets/images/g2.jpg" class="w-full h-36 object-cover">
+          <div class="p-4 flex flex-col flex-grow">
+            <h3 class="font-bold text-lg leading-tight">Pelaksanaan Wisuda ke-70 POLINEMA</h3>
+            <p class="text-sm mt-2 opacity-80 flex-grow">
+              Dengan ini kami informasikan bahwa pelaksanaan wisuda…
+            </p>
+            <a href="#" class="text-sm underline mt-3 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden shadow-md bg-blue-900 text-white flex flex-col h-full"  data-aos="fade-up" data-aos-delay="200">
+          <img src="assets/images/g2.jpg" class="w-full h-36 object-cover">
+          <div class="p-4 flex flex-col flex-grow">
+            <h3 class="font-bold text-lg leading-tight">Hasil Seleksi Administrasi</h3>
+            <p class="text-sm mt-2 opacity-80 flex-grow">
+              Berikut hasil seleksi administrasi dan jadwal wawancara…
+            </p>
+            <a href="#" class="text-sm underline mt-3 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden shadow-md bg-blue-900 text-white flex flex-col h-full"  data-aos="fade-up" data-aos-delay="300">
+          <img src="assets/images/g2.jpg" class="w-full h-36 object-cover">
+          <div class="p-4 flex flex-col flex-grow">
+            <h3 class="font-bold text-lg leading-tight">Pelaksanaan Wisuda ke-70</h3>
+            <p class="text-sm mt-2 opacity-80 flex-grow">
+              Informasi terbaru mengenai pelaksanaan wisuda…
+            </p>
+            <a href="#" class="text-sm underline mt-3 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden shadow-md bg-blue-900 text-white flex flex-col h-full"  data-aos="fade-up" data-aos-delay="400">
+          <img src="assets/images/g2.jpg" class="w-full h-36 object-cover">
+          <div class="p-4 flex flex-col flex-grow">
+            <h3 class="font-bold text-lg leading-tight">Hasil Seleksi Administrasi</h3>
+            <p class="text-sm mt-2 opacity-80 flex-grow">
+              Informasi seleksi administrasi dan jadwal wawancara…
+            </p>
+            <a href="#" class="text-sm underline mt-3 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="col-span-2 text-center mt-4">
+          <a class="bg-blue-900 text-white px-8 py-2 rounded-full font-medium cursor-pointer inline-block"  data-aos="fade-up" data-aos-delay="100">
+            Pengumuman Lainnya
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Garis pemisah -->
+      <div class="col-span-12 md:col-span-1 hidden md:flex justify-center">
+        <div class="w-[2px] bg-gray-300 h-full"></div>
+      </div>
+
+      <!-- Kolom Berita -->
+      <div class="col-span-12 md:col-span-5 space-y-8">
+
+        <div class="flex gap-4" data-aos="fade-left" data-aos-delay="100">
+          <img src="assets/images/g2.jpg" class="w-40 h-28 rounded-lg object-cover">
+          <div class="flex flex-col justify-center">
+            <h3 class="font-bold text-lg">Closing Ceremony NYTSC 2025</h3>
+            <p class="text-sm text-gray-600 mt-1">Minggu, 31 Oktober 2025 – Ajang National Tourism…</p>
+            <a href="#" class="text-sm text-blue-700 underline mt-1 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="flex gap-4" data-aos="fade-left" data-aos-delay="200">
+          <img src="assets/images/g2.jpg" class="w-40 h-28 rounded-lg object-cover">
+          <div class="flex flex-col justify-center">
+            <h3 class="font-bold text-lg">Kantor Imigrasi Malang</h3>
+            <p class="text-sm text-gray-600 mt-1">Kolaborasi Polinema dan Imigrasi…</p>
+            <a href="#" class="text-sm text-blue-700 underline mt-1 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="flex gap-4" data-aos="fade-left" data-aos-delay="300">
+          <img src="assets/images/g2.jpg" class="w-40 h-28 rounded-lg object-cover">
+          <div class="flex flex-col justify-center">
+            <h3 class="font-bold text-lg">Industrial Meeting 2025</h3>
+            <p class="text-sm text-gray-600 mt-1">Polinema menggelar diskusi dengan dunia industri…</p>
+            <a href="#" class="text-sm text-blue-700 underline mt-1 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="flex gap-4" data-aos="fade-left" data-aos-delay="400">
+          <img src="assets/images/g2.jpg" class="w-40 h-28 rounded-lg object-cover">
+          <div class="flex flex-col justify-center">
+            <h3 class="font-bold text-lg">Kompetensi Keamanan Siber</h3>
+            <p class="text-sm text-gray-600 mt-1">Program ICONIC sukses digelar…</p>
+            <a href="#" class="text-sm text-blue-700 underline mt-1 inline-block">Selengkapnya >></a>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <a class="bg-blue-900 text-white px-8 py-2 rounded-full font-medium cursor-pointer inline-block" data-aos="fade-up" data-aos-delay="100">
+            Berita Lainnya
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>

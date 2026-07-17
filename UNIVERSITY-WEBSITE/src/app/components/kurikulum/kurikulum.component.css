@@ -1,0 +1,358 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6f8ff 0%, #eef2fb 100%);
+  padding: 24px 12px 64px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #0f1f3d;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  height: 280px;
+  box-shadow: 0 18px 40px rgba(16, 38, 110, 0.15);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.5s ease, transform 0.6s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 21, 58, 0.8) 0%,
+    rgba(8, 21, 58, 0.65) 30%,
+    rgba(8, 21, 58, 0.35) 60%,
+    rgba(8, 21, 58, 0) 100%
+  );
+}
+
+.slide-content {
+  position: absolute;
+  inset: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+  gap: 6px;
+}
+
+.slide-content.left {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 32px;
+}
+
+.slide-content.right {
+  align-items: flex-end;
+  text-align: right;
+  padding-right: 32px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(56px, 8vw, 80px);
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+}
+
+.slide-description {
+  margin: 0;
+  color: #ffffff;
+  opacity: 0.92;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  font-size: 20px;
+  color: #0f1f3d;
+}
+
+.nav.prev {
+  left: 12px;
+}
+
+.nav.next {
+  right: 12px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  background: transparent;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #ffffff;
+  opacity: 1;
+}
+
+/* About section */
+.about-wrap {
+  max-width: 1000px;
+  margin: 8px auto 0;
+}
+
+.about-box {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid #0b1f4d;
+  border-radius: 8px;
+  padding: 32px 24px 24px;
+  box-shadow: 0 10px 24px rgba(15, 31, 77, 0.12);
+}
+
+.about-pill {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b1f4d;
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  font-size: 12px;
+}
+
+.about-content {
+  display: flex;
+  gap: 12px;
+}
+
+.about-accent {
+  width: 6px;
+  border-radius: 8px;
+  background: #f08a00;
+  flex-shrink: 0;
+}
+
+.about-text p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1c2f5d;
+}
+
+/* Section title bar */
+.section-title-bar {
+  background: linear-gradient(135deg, #0b1f4d 0%, #0b2c73 100%);
+  border: 3px solid #0b1f4d;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+/* Prodi cards area */
+.prodi-area {
+  background: #062f6b;
+  padding: 48px 40px;
+  border-bottom: 4px solid #f08a00;
+  border-radius: 12px;
+}
+
+.prodi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 45px;
+  row-gap: 112px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.prodi-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px 16px 18px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+  overflow: visible;
+  aspect-ratio: 1.6 / 1;
+  min-height: 200px;
+  width: 62%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prodi-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: #f08a00;
+  border-radius: 0 0 12px 12px;
+}
+
+.prodi-card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 14px solid #f08a00;
+}
+
+.prodi-icon-box {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 88px;
+  background: #ffffff;
+  border: 2px solid #0b1f4d;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  padding: 6px;
+  z-index: 2;
+}
+
+.prodi-btn-mini {
+  margin-top: 6px;
+  background: #0b1f4d;
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.prodi-body {
+  text-align: center;
+  color: #0b1f4d;
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
+  padding-top: 22px;
+}
+
+.prodi-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  .prodi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 34px;
+    row-gap: 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  .slider {
+    height: 220px;
+  }
+  .slide-content.left,
+  .slide-content.right {
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .prodi-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 360px;
+    gap: 40px;
+  }
+  .prodi-card {
+    margin: 0 auto;
+  }
+}
+
+.reveal-card {
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  filter: blur(0.2px);
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

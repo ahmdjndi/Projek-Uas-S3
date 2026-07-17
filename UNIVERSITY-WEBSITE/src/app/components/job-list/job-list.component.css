@@ -1,0 +1,73 @@
+:root {
+  --primary: #143a8a;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+}
+
+.container {
+  padding: 30px 40px;
+}
+
+.page-title {
+  color: blue;
+  font-size: 26px;
+  font-weight: bold;
+  margin: 0 0 20px 0;
+}
+
+.job-card {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 20px;
+  background: #ffffff;
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: black;
+}
+
+.meta {
+  margin-top: 6px;
+  color: #777;
+  font-size: 14px;
+}
+
+.desc {
+  margin-top: 8px;
+  color: #444;
+}
+.apply-button {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}

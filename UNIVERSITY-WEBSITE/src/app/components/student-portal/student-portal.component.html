@@ -1,0 +1,56 @@
+<div class="login-shell">
+  <button class="back-btn" type="button" (click)="goHome()" aria-label="Kembali ke Home">
+    <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M14.8 5.1c.8-.8.8-2 0-2.8-.8-.8-2-.8-2.8 0l-8 8 8 8c.8.8 2 .8 2.8 0 .8-.8.8-2 0-2.8L10.3 13H20c1.1 0 2-.9 2-2s-.9-2-2-2h-9.7l4.5-3.9Z"
+        fill="currentColor"
+      />
+    </svg>
+  </button>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="avatar" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12Zm0 2.25c-3.038 0-6.75 1.527-6.75 3.75 0 .414.336.75.75.75h12c.414 0 .75-.336.75-.75 0-2.223-3.712-3.75-6.75-3.75Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </div>
+      <h3>Login User</h3>
+      <p>Masuk dengan akun resmi.</p>
+    </div>
+
+    <label class="field">
+      <div class="input-wrap">
+        <input
+          type="text"
+          [(ngModel)]="studentId"
+          placeholder="Masukkan Username"
+        />
+        <span class="icon icon-user" aria-hidden="true"></span>
+      </div>
+    </label>
+
+    <label class="field">
+      <div class="input-wrap">
+        <input
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Masukkan Password"
+        />
+        <span class="icon icon-lock" aria-hidden="true"></span>
+      </div>
+    </label>
+
+    <div class="error" *ngIf="loginError">{{ loginError }}</div>
+
+    <button class="primary-btn" (click)="onLogin()" [disabled]="isSubmitting">
+      {{ isSubmitting ? "Memproses..." : "Login" }}
+    </button>
+
+    <a class="link" href="javascript:void(0)"
+      >Lupa sandi? Hubungi administrator.</a
+    >
+  </div>
+</div>

@@ -1,0 +1,7 @@
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846
+  //Get-Process -Id (Get-NetTCPConnection -LocalPort 8081).OwningProcess | Stop-Process -Force
+  //Get-Process -Id (Get-NetTCPConnection -LocalPort 4100).OwningProcess | Stop-Process -Force
+
+  "recommendations": ["angular.ng-template"]
+}

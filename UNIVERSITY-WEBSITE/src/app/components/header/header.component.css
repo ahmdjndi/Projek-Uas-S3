@@ -1,0 +1,32 @@
+.bg-blue-800 {
+  background-color: #004aad;
+}
+
+.bg-blue-900 {
+  background-color: #002d72;
+}
+
+.text-blue-200 {
+  color: #d0e2ff;
+}
+
+select {
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+}
+
+/* Dalam file CSS Anda */
+.active-link {
+    /* Pilih salah satu dari opsi berikut:
+    */
+
+    /* Opsi 1: Menggunakan border-bottom untuk garis tebal dan rapi */
+    border-bottom: 3px solid #3B82F6; /* Sesuaikan warna biru (misalnya blue-500) */
+    padding-bottom: 5px; /* Memberi sedikit ruang antara teks dan garis */
+
+    /* Opsi 2: Mempertahankan warna aktif (opsional, jika perlu menimpa hover) */
+    color: #3B82F6 !important;
+}

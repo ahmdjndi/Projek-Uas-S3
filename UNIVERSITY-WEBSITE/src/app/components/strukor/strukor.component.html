@@ -1,0 +1,179 @@
+<!-- HERO SECTION -->
+<section class="relative">
+  <img
+      src="assets/images/ga.jpg"
+      alt="Gedung Polinema"
+      class="w-full h-[480px] object-cover"
+      />
+  <div class="relative mt-7">
+
+  <div class="absolute bottom-0 w-full items-center">
+    <div class="h-2 bg-orange-500 w-1/2 mx-auto"></div>
+    <div class="h-8 bg-blue-900 w-full"></div>
+    <div class="h-3 bg-orange-500 w-full"></div>
+  </div>
+  </div>
+
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10">
+    <div class="bg-blue-900 text-white px-12 py-4 font-bold text-4xl rounded shadow-xl border-b-2 border-blue-800">
+      STRUKTUR ORGANISASI
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTENT -->
+<section class="bg-gray-100 pt-16 pb-20">
+  <div class="max-w-6xl mx-auto px-4" data-aos="fade-up">
+
+    <div class="flex justify-center gap-4 mb-6">
+      <button
+        (click)="setGambar('OTK.jpeg')"
+        [ngClass]="gambarAktif.includes('OTK.jpeg') ? 'bg-blue-900 text-white' : 'bg-white text-blue-900'"
+        class="px-6 py-2 rounded-lg shadow-md font-semibold border-2 border-blue-900 transition-all">
+        Struktur
+      </button>
+
+      <button
+        (click)="setGambar('Pimpinan.png')"
+        [ngClass]="gambarAktif.includes('Pimpinan.png') ? 'bg-blue-900 text-white' : 'bg-white text-blue-900'"
+        class="px-6 py-2 rounded-lg shadow-md font-semibold border-2 border-blue-900 transition-all">
+        Pimpinan
+      </button>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow-md border">
+      <img
+        [src]="gambarAktif"
+        alt="Bagan Organisasi"
+        class="w-full transition-opacity duration-500"
+      />
+    </div>
+
+    <!-- DIREKTUR -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10" data-aos="fade-up">
+
+      <div class="bg-white border-t-4 border-blue-900 rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="bg-blue-900 text-white w-fit px-4 py-1 rounded mb-4 font-bold uppercase text-sm tracking-wider">
+          Direktur
+        </div>
+        <p class="text-xl font-bold text-gray-800">Ir. Supriatna Adhisuwignjo, ST., MT.</p>
+        <p class="text-sm text-gray-500 mb-6">NIP. 19710108 199903 1 001</p>
+
+        <div class="space-y-4">
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENGALAMAN</p>
+            <ul class="list-disc list-inside text-sm text-gray-700 leading-relaxed">
+              <li>Direktur Politeknik Negeri Malang</li>
+              <li>Wakil Direktur Bidang I</li>
+              <li>Anggota Senat Jurusan Teknik Elektro</li>
+              <li>Ketua Jurusan Teknik Elektro</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENDIDIKAN TERAKHIR</p>
+            <p class="text-sm text-gray-700">Magister Teknik Elektro Universitas Brawijaya</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border-t-4 border-blue-900 rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="bg-blue-900 text-white w-fit px-4 py-1 rounded mb-4 font-bold uppercase text-sm tracking-wider">
+          Wakil Direktur I
+        </div>
+        <p class="text-xl font-bold text-gray-800">Dr. Kurnia Ekasari, SE., MM., Ak., CA.</p>
+        <p class="text-sm text-gray-500 mb-6">NIP. 19620412 199303 2 002</p>
+
+        <div class="space-y-4">
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENGALAMAN</p>
+            <ul class="list-disc list-inside text-sm text-gray-700 leading-relaxed">
+              <li>Wakil Direktur Bidang I</li>
+              <li>Ketua Jurusan Akuntansi</li>
+              <li>Anggota Senat Jurusan Akuntansi</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENDIDIKAN TERAKHIR</p>
+            <p class="text-sm text-gray-700">S3 Ilmu Akuntansi Universitas Brawijaya</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border-t-4 border-blue-900 rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="bg-blue-900 text-white w-fit px-4 py-1 rounded mb-4 font-bold uppercase text-sm tracking-wider">
+          Wakil Direktur II
+        </div>
+        <p class="text-xl font-bold text-gray-800">Jaswadi, SE., M.Si., DBA., Ak., CA., CPA.</p>
+        <p class="text-sm text-gray-500 mb-6">NIP. 19771108 199903 1 003</p>
+
+        <div class="space-y-4">
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENGALAMAN</p>
+            <ul class="list-disc list-inside text-sm text-gray-700 leading-relaxed">
+              <li>Wakil Direktur Bidang II</li>
+              <li>Pimpinan Unit Satuan Pengawasan Internal</li>
+              <li>Anggota Senat Jurusan Akuntansi</li>
+              <li>Kepala Kelompok Pengajar D-IV Akuntansi Manajemen</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENDIDIKAN TERAKHIR</p>
+            <p class="text-sm text-gray-700">S3 DBA Business Administration Victoria University Australia</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border-t-4 border-blue-900 rounded-lg p-8 shadow-lg hover:shadow-xl transition-shadow">
+        <div class="bg-blue-900 text-white w-fit px-4 py-1 rounded mb-4 font-bold uppercase text-sm tracking-wider">
+          Wakil Direktur III
+        </div>
+        <p class="text-xl font-bold text-gray-800">Dr. Eng. Anggit Murdani, ST., M.Eng.</p>
+        <p class="text-sm text-gray-500 mb-6">NIP. 197109150999031001</p>
+
+        <div class="space-y-4">
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENGALAMAN</p>
+            <ul class="list-disc list-inside text-sm text-gray-700 leading-relaxed">
+              <li>Wakil Direktur Bidang III</li>
+              <li>Anggota Senat Jurusan Teknik Mesin</li>
+              <li>epala UPT UPT Penelitian dan Pengabdian Kepada Masyarakat</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-bold text-blue-900 text-sm border-b pb-1 mb-2">PENDIDIKAN TERAKHIR</p>
+            <p class="text-sm text-gray-700">S3 Teknik Mesin Universitas Ryukyus Jepang</p>
+          </div>
+        </div>
+      </div>
+
+      </div> <div class="flex justify-center mt-8">
+      <div class="bg-white border-t-4 border-blue-900 rounded-lg p-8 shadow-lg hover:shadow-xl transition-all max-w-2xl w-full">
+        <div class="bg-blue-900 text-white w-fit px-4 py-1 rounded mb-4 font-bold uppercase text-sm tracking-wider">Wakil Direktur IV</div>
+        <p class="text-xl font-bold text-gray-800">Prof. Ratih Indri Hapsari, ST., MT., Ph.D.</p>
+        <p class="text-sm text-gray-500 mb-6 border-b pb-2">NIP. 19770306 200212 2 001</p>
+        <div class="space-y-4 text-sm text-gray-700">
+          <div>
+            <p class="font-bold text-blue-900 mb-1">PENGALAMAN</p>
+            <ul class="list-disc list-inside leading-relaxed">
+              <li>Pembantu Direktur Bidang IV</li>
+              <li>Staff Ahli Wakil Direktur Bidang I</li>
+              <li>Anggota Senat Jurusan Teknik SIpil</li>
+              <li>Kepala Kelompok Pengajar D-IV Manajemen Rekayasa Konstruks</li>
+              <li>Dosen Pembina Akademik D-III Teknik Sipil</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-bold text-blue-900 mb-1">PENDIDIKAN TERAKHIR</p>
+            <p>Water Resources Engineering – Biotic  and Social Envirotment University of Yamanashi Jepang</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+<div class="wrapper">
+  <div class="hero-header">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <div class="eyebrow">Program Studi</div>
+      <h1>{{ prodiHeadline || 'KURIKULUM' }}</h1>
+      <p class="subtitle">Daftar kurikulum resmi untuk program studi ini.</p>
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <a (click)="goBack()">Kurikulum</a>
+    <span>/</span>
+    <span>{{ prodiName || 'Prodi' }}</span>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search blue">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" focusable="false">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" />
+                <path
+                  d="m15.5 15.5 4 4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <input
+              type="text"
+              placeholder="Cari ID / Nama Kurikulum"
+              [(ngModel)]="searchTerm"
+              (input)="applyFilter()"
+            />
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <div class="status-filter">
+            <button
+              class="chip"
+              [class.active]="statusFilter === 'all'"
+              (click)="setStatusFilter('all')"
+            >
+              Semua
+            </button>
+            <button
+              class="chip"
+              [class.active]="statusFilter === 'Aktif'"
+              (click)="setStatusFilter('Aktif')"
+            >
+              Aktif
+            </button>
+            <button
+              class="chip"
+              [class.active]="statusFilter === 'Tidak aktif'"
+              (click)="setStatusFilter('Tidak aktif')"
+            >
+              Tidak aktif
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="table-shell">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>ID Kurikulum</th>
+              <th>Nama Kurikulum</th>
+              <th>Status</th>
+              <th>File</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of paged; index as idx">
+              <td>{{ (page - 1) * pageSize + idx + 1 }}</td>
+              <td>{{ item.idKurikulum }}</td>
+              <td>{{ item.namaKurikulum }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [class.active]="(item.status || 'Aktif') === 'Aktif'"
+                  [class.inactive]="(item.status || 'Aktif') !== 'Aktif'"
+                >
+                  {{ item.status || 'Aktif' }}
+                </span>
+              </td>
+              <td>
+                <ng-container *ngIf="item.file; else nofile">
+                  <a class="file-link" href="#" (click)="previewFile(item.file, $event)">
+                    Preview
+                  </a>
+                </ng-container>
+                <ng-template #nofile>
+                  <span class="muted">Tidak ada</span>
+                </ng-template>
+              </td>
+              <td class="actions">
+                <button
+                  type="button"
+                  class="download-btn"
+                  [disabled]="!item.file"
+                  (click)="downloadFile(item, $event)"
+                >
+                  <span class="download-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 4v12m0 0 4-4m-4 4-4-4"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M5 18h14"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="download-text">unduh</span>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="paged.length === 0">
+              <td colspan="6" class="empty">Tidak ada data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<div class="page">
+  <section class="slider">
+    <div
+      class="slide"
+      *ngFor="let slide of slides; index as idx"
+      [class.active]="idx === activeSlide"
+      [style.backgroundImage]="'url(' + (slide.image || 'assets/images/gb.jpg') + ')'"
+      [ngClass]="{
+        left: idx === 2,
+        right: idx === 1
+      }"
+    >
+      <div class="overlay"></div>
+      <div
+        class="slide-content"
+        [ngClass]="{ left: idx === 2, right: idx === 1 }"
+      >
+        <h1 class="hero-title">{{ slide.title }}</h1>
+        <p class="slide-description" *ngIf="slide.description">
+          {{ slide.description }}
+        </p>
+      </div>
+    </div>
+    <button class="nav prev" type="button" (click)="prevSlide()">‹</button>
+    <button class="nav next" type="button" (click)="nextSlide()">›</button>
+    <div class="dots">
+      <button
+        *ngFor="let slide of slides; index as i"
+        class="dot"
+        [class.active]="i === activeSlide"
+        type="button"
+        (click)="goToSlide(i)"
+      ></button>
+    </div>
+  </section>
+
+  <!-- TENTANG KURIKULUM -->
+  <section class="about-wrap">
+    <div class="about-box">
+      <div class="about-pill">TENTANG KURIKULUM</div>
+      <div class="about-content">
+        <div class="about-accent"></div>
+        <div class="about-text">
+          <p>
+            Kurikulum Polinema menjadi pedoman resmi penyelenggaraan pendidikan yang memuat arah pembelajaran,
+            struktur mata kuliah, dan capaian pembelajaran pada setiap Program Studi.
+          </p>
+          <p>
+            Dokumen kurikulum disusun sesuai ketentuan yang berlaku di pendidikan tinggi dan ditinjau secara berkala
+            untuk memastikan relevansi terhadap perkembangan keilmuan serta kebutuhan dunia kerja. Melalui halaman ini,
+            Anda dapat memilih Program Studi dan tahun kurikulum untuk melihat kurikulum dan mengunduh dokumen resmi (PDF) yang tersedia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TITLE -->
+  <div class="section-title-bar is-visible">
+    LIHAT KURIKULUM LEBIH LANJUT
+  </div>
+
+  <!-- AREA CARD PRODI -->
+  <section class="prodi-area">
+    <div class="prodi-grid">
+      <article
+        #revealCard
+        class="prodi-card reveal-card"
+        *ngFor="let p of prodiList; index as i"
+        [class.is-visible]="visibleCards[i]"
+        [style.transitionDelay.ms]="i * 140"
+      >
+        <div class="prodi-icon-box">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 4h9l3 3v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"
+              stroke="#0B1F4D"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path d="M15 4v4h3" stroke="#0B1F4D" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M8 10h8M8 13h8M8 16h6" stroke="#0B1F4D" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <button class="prodi-btn-mini" type="button" (click)="openDetail(p.idProdi)">
+            SELENGKAPNYA >>
+          </button>
+        </div>
+        <div class="prodi-body">
+          <div class="prodi-name" title="{{ displayProdiName(p.namaProdi) }}">
+            {{ displayProdiName(p.namaProdi) }}
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,484 @@
+<!-- cspell:disable-file -->
+<!-- Loader Ionicons (hapus jika sudah dipasang global di index.html) -->
+<script
+  type="module"
+  src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+></script>
+<script
+  nomodule
+  src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+></script>
+<!-- Font Awesome untuk ikon card -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<!-- Layout utama: sidebar + konten -->
+<div
+  class="page"
+  [class.sidebar-expanded]="sidebarOpen"
+  [class.dark-mode]="isDark"
+>
+  <aside class="sidebar" [class.expanded]="sidebarOpen">
+    <div class="sidebar-inner">
+      <div class="sidebar-top">
+        <div class="window-dots">
+          <span class="window-dot window-dot-red"></span>
+          <span class="window-dot window-dot-amber"></span>
+          <span class="window-dot window-dot-green"></span>
+        </div>
+
+        <button
+          type="button"
+          class="sidebar-toggle"
+          aria-label="Toggle sidebar"
+          (click)="toggleSidebar()"
+        >
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </button>
+
+        <!-- Logo/brand -->
+        <div class="brand-card">
+          <div class="brand-icon">
+            <img
+              src="assets/images/pl.png"
+              alt="Polinema logo"
+              class="brand-logo-img"
+              loading="lazy"
+            />
+          </div>
+          <div class="brand-text">
+            <div class="brand-main">polinema.ac.id</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi utama -->
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="menu-section" *ngFor="let section of menuSections">
+          <div class="menu-label">
+            {{ section.label }}
+          </div>
+
+          <button
+            type="button"
+            class="menu-item"
+            *ngFor="let item of section.items"
+            [class.active]="item.view === activeView"
+            (click)="item.view && setView(item.view)"
+          >
+            <ion-icon [attr.name]="item.icon"></ion-icon>
+            <span class="menu-text">
+              {{ item.label }}
+            </span>
+            <span *ngIf="item.badge !== undefined" class="menu-badge">
+              {{ item.badge }}
+            </span>
+          </button>
+        </div>
+
+        <div class="menu-section custom-section">
+          <div class="menu-label">CUSTOM</div>
+
+          <button type="button" class="menu-item" (click)="toggleDarkMode()">
+            <ion-icon name="moon-outline"></ion-icon>
+            <span class="menu-text">Darkmode</span>
+            <span class="dark-switch" [class.active]="isDark">
+              <span class="dark-switch-thumb">
+                <span class="dark-switch-label">
+                  {{ isDark ? "On" : "Off" }}
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" (click)="goStudentPortal()">
+            <ion-icon name="log-out-outline"></ion-icon>
+            <span class="menu-text">Logout</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <div class="workspace-inner">
+      <section class="breadcrumb-bar">
+        <div class="crumb">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </div>
+        <div class="crumb" [class.active]="activeView === 'dashboard'">
+          <i class="fa-solid fa-gauge"></i>
+          <span>Dashboard</span>
+        </div>
+        <div
+          class="crumb"
+          *ngIf="activeView === 'data'"
+          [class.active]="activeView === 'data'"
+        >
+          <i class="fa-solid fa-database"></i>
+          <span>Data</span>
+        </div>
+      </section>
+      <!-- Banner sapaan biru dengan aksi -->
+      <section class="hero-banner" *ngIf="activeView === 'dashboard'">
+        <div class="hero-text">
+          <div class="hero-greet">
+            Selamat Datang Admin <span class="wave">👋</span>
+          </div>
+          <div class="hero-sub">
+            Silahkan lakukan perubahan pada halaman anda
+          </div>
+        </div>
+        <div class="profile-chip">
+          <img
+            src="assets/images/admin.jpg"
+            alt="Admin"
+            class="avatar"
+            loading="lazy"
+          />
+          <div class="profile-meta">
+            <div class="profile-name">Aldion</div>
+            <div class="profile-email">StaffPolinema&#64;gmail.com</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kartu statistik (mengikuti style referensi: warna penuh + ikon putih) -->
+      <section class="stats-row" *ngIf="activeView === 'dashboard'">
+        <article
+          class="stat-card"
+          *ngFor="let stat of stats"
+          [ngStyle]="{ background: stat.bg }"
+        >
+          <div class="stat-icon-box">
+            <i
+              *ngIf="stat.faClass; else iconFallback"
+              [class]="stat.faClass"
+            ></i>
+            <ng-template #iconFallback>
+              <img
+                *ngIf="stat.iconImg; else ionFallback"
+                [src]="stat.iconImg"
+                [alt]="stat.title + ' icon'"
+                class="stat-img"
+              />
+              <ng-template #ionFallback>
+                <ion-icon [attr.name]="stat.icon"></ion-icon>
+              </ng-template>
+            </ng-template>
+          </div>
+          <div class="stat-info">
+            <div class="stat-title">
+              {{ stat.title }}
+            </div>
+            <div class="stat-value">
+              {{ stat.value }}
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel aktivitas -->
+      <section class="panel" *ngIf="activeView === 'dashboard'">
+        <div class="panel-header">
+          <h2 class="panel-title">Aktivitas Terbaru</h2>
+        </div>
+        <div class="panel-body">
+          <div class="activity-item warning">
+            <div class="activity-text">
+              Kurikulum tanpa file: periksa dan unggah PDF.
+            </div>
+            <div class="activity-chip">Perlu aksi</div>
+          </div>
+
+          <div class="activity-item info">
+            <div class="activity-text">
+              Telah baru ditambahkan, cek snapshot
+            </div>
+            <div class="activity-chip">Info</div>
+          </div>
+        </div>
+      </section>
+      <ng-container *ngIf="activeView === 'data'">
+        <section class="hero-banner">
+          <div class="hero-text">
+            <div class="hero-greet">
+              Kelola Data Kurikulum <span class="wave">👋</span>
+            </div>
+            <div class="hero-sub">
+              Silahkan lakukan perubahan pada halaman anda
+            </div>
+          </div>
+          <div class="profile-chip">
+            <img
+              src="assets/images/admin.jpg"
+              alt="Admin"
+              class="avatar"
+              loading="lazy"
+            />
+            <div class="profile-meta">
+              <div class="profile-name">Aldion</div>
+              <div class="profile-email">StaffPolinema&#64;gmail.com</div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="activeView === 'data'">
+        <!-- Konten CRUD Kurikulum -->
+        <section class="data-embed kurikulum-wrap">
+          <div class="kurikulum-toolbar">
+            <div class="toolbar-left">
+              <div class="search-box compact">
+                <ion-icon name="search-outline"></ion-icon>
+                <input
+                  type="text"
+                  placeholder="Cari ID / Nama Kurikulum"
+                  [(ngModel)]="searchTerm"
+                  (ngModelChange)="applyFilter()"
+                />
+              </div>
+              <div class="filter-chips">
+                <button
+                  type="button"
+                  class="chip-btn"
+                  [class.active]="selectedStatus === 'all'"
+                  (click)="setStatusFilter('all')"
+                >
+                  Semua
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn"
+                  [class.active]="selectedStatus === 'Aktif'"
+                  (click)="setStatusFilter('Aktif')"
+                >
+                  Aktif
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn"
+                  [class.active]="selectedStatus === 'Tidak aktif'"
+                  (click)="setStatusFilter('Tidak aktif')"
+                >
+                  Tidak aktif
+                </button>
+              </div>
+              <div class="select-field">
+                <select
+                  [(ngModel)]="selectedProdiId"
+                  (ngModelChange)="onProdiFilterChange($event)"
+                >
+                  <option [ngValue]="null">Semua Prodi</option>
+                  <option
+                    *ngFor="let prodi of prodiList"
+                    [ngValue]="prodi.idProdi"
+                  >
+                    {{ prodi.namaProdi }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button
+                type="button"
+                class="primary-btn small add-btn"
+                (click)="openCreateModal()"
+              >
+                + Tambah Kurikulum
+              </button>
+            </div>
+          </div>
+
+          <div class="table-shell">
+            <div class="table-scroll">
+              <table class="kurikulum-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>ID Kurikulum</th>
+                    <th>Nama Kurikulum</th>
+                    <th>Prodi</th>
+                    <th>Status</th>
+                    <th>File</th>
+                    <th class="actions-col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of pagedList; let idx = index">
+                    <td>{{ (page - 1) * pageSize + idx + 1 }}</td>
+                    <td>{{ row.idKurikulum }}</td>
+                    <td class="text-ellipsis">{{ row.namaKurikulum }}</td>
+                    <td>{{ getProdiName(row.idProdi) }}</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="status-toggle"
+                        [class.on]="row.status === 'Aktif'"
+                        (click)="toggleStatus(row)"
+                      >
+                        <span class="status-dot"></span>
+                        <span class="status-label">
+                          {{ row.status === 'Aktif' ? 'Aktif' : 'Tidak aktif' }}
+                        </span>
+                      </button>
+                    </td>
+                    <td>
+                      <a
+                        *ngIf="row.file; else noFile"
+                        class="file-link"
+                        [href]="row.file || '#'"
+                        target="_blank"
+                        rel="noopener"
+                        (click)="openFile(row.file, $event)"
+                        >Preview</a
+                      >
+                      <ng-template #noFile>
+                        <span class="file-empty">Tidak ada</span>
+                      </ng-template>
+                    </td>
+                    <td>
+                      <div class="action-cell">
+                        <button
+                          type="button"
+                          class="icon-btn small"
+                          (click)="openEditModal(row)"
+                        >
+                          <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="icon-btn small danger"
+                          (click)="confirmDelete(row)"
+                        >
+                          <i class="fa-solid fa-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr *ngIf="pagedList.length === 0">
+                    <td colspan="7" class="empty-state">
+                      Tidak ada data kurikulum.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pagination">
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="page === 1"
+              (click)="setPage(page - 1)"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              class="page-btn"
+              *ngFor="let p of pageNumbers"
+              [class.active]="p === page"
+              (click)="setPage(p)"
+            >
+              {{ p }}
+            </button>
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="page === totalPages"
+              (click)="setPage(page + 1)"
+            >
+              Next
+            </button>
+          </div>
+        </section>
+
+        <!-- Modal tambah/edit -->
+        <div class="modal-backdrop" *ngIf="modalOpen">
+          <div class="modal-card">
+            <div class="modal-header">
+              {{ editing ? "Edit Kurikulum" : "Tambah Kurikulum" }}
+            </div>
+            <form [formGroup]="form" (ngSubmit)="saveKurikulum()">
+              <div class="form-grid">
+                <label class="form-field">
+                  <span class="label">ID Kurikulum (otomatis)</span>
+                  <input
+                    type="text"
+                    formControlName="idKurikulum"
+                    [readonly]="true"
+                    placeholder="Otomatis diisi sistem"
+                  />
+                </label>
+                <label class="form-field">
+                  <span class="label">Nama Kurikulum</span>
+                  <input
+                    type="text"
+                    formControlName="namaKurikulum"
+                    placeholder="Masukkan nama kurikulum"
+                  />
+                </label>
+                <label class="form-field">
+                  <span class="label">Prodi</span>
+                  <select formControlName="idProdi">
+                    <option [ngValue]="null">Pilih prodi</option>
+                    <option
+                      *ngFor="let prodi of prodiList"
+                      [ngValue]="prodi.idProdi"
+                    >
+                      {{ prodi.namaProdi }}
+                    </option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span class="label">Upload File PDF (opsional)</span>
+                  <input
+                    type="file"
+                    accept="application/pdf"
+                    (change)="handleFileChange($event)"
+                  />
+                </label>
+                <div class="form-field status-group">
+                  <span class="label">Status</span>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        formControlName="status"
+                        value="Aktif"
+                      />
+                      Aktif
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        formControlName="status"
+                        value="Tidak aktif"
+                      />
+                      Tidak aktif
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-error" *ngIf="errorMsg">
+                {{ errorMsg }}
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="ghost-btn" (click)="closeModal()">
+                  Batal
+                </button>
+                <button type="submit" class="primary-btn">
+                  Simpan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </main>
+</div>

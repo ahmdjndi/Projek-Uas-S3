@@ -1,0 +1,95 @@
+/* Transisi halus saat berpindah slide */
+div[ngClass] {
+  transition: all 0.5s ease-in-out;
+}
+
+/* ===============================
+   PRESTASI SECTION STYLING
+   =============================== */
+
+.prestasi-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tombol navigasi kiri dan kanan */
+.nav-btn {
+  font-weight: bold;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition: transform 0.2s ease;
+}
+
+.nav-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Wrapper setiap card */
+.card-wrapper {
+  width: 260px;
+  transition: all 0.4s ease;
+  transform-origin: center;
+}
+
+/* Card tengah */
+.active-card {
+  transform: scale(1.15);
+  opacity: 1;
+  z-index: 2;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Card kiri dan kanan */
+.inactive-card {
+  transform: scale(0.9);
+  opacity: 0.6;
+  filter: blur(1px);
+  z-index: 1;
+}
+
+/* Card utama */
+.card {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+/* home.component.css */
+
+.pembatas-biru {
+  width: 100%;
+  height: 20px;
+  background-color: #002d72;
+}
+
+/* Card grid */
+.card-menu {
+  border: 6px solid #004aad;
+  border-radius: 20px;
+  padding: 24px 12px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Efek hover */
+.card-menu:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(0, 64, 128, 0.15);
+  border-color: #002d72;
+}
+
+/* Teks */
+.card-menu h3 {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  color: #002d72;
+}
+
+/*pengumuman dan berita */
